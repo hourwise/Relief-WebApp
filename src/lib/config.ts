@@ -15,6 +15,12 @@ export const BRAND = {
  */
 export const BUSINESS_ADDRESS = import.meta.env.VITE_BUSINESS_ADDRESS || ''
 
+/**
+ * Public Turnstile site key. The matching secret lives only in the Cloudflare
+ * Pages Functions environment as TURNSTILE_SECRET_KEY and is never bundled.
+ */
+export const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || ''
+
 export const COLORS = {
   primary: '#0F766E',
   secondary: '#14B8A6',
@@ -39,14 +45,17 @@ export const FEATURES = {
   supabaseEnabled: Boolean(import.meta.env.VITE_SUPABASE_URL),
   analyticsEnabled: Boolean(import.meta.env.VITE_ANALYTICS_ID),
   blogEnabled: false,
-  // Forms stay disabled until server-side submission, validation and
-  // moderation exist. There is intentionally NO frontend email/resend flag:
-  // private credentials must never exist in browser code (anything VITE_ is
-  // exposed to the client).
-  contactFormEnabled: false,
+  // Contact, Report bug and GDPR request submit to Cloudflare Pages Functions
+  // (see functions/ and docs/FORMS_SETUP.md). They are switched on only when
+  // the deployment sets VITE_FORMS_ENABLED=true, which is the signal that the
+  // server-side keys and the rate-limit KV binding exist. Add Facility and the
+  // newsletter stay off: facility submissions belong in the mobile app.
+  // There is intentionally NO frontend email/resend flag: private credentials
+  // must never exist in browser code (anything VITE_ is exposed to the client).
+  contactFormEnabled: import.meta.env.VITE_FORMS_ENABLED === 'true',
   addFacilityEnabled: false,
-  bugReportEnabled: false,
-  gdprRequestEnabled: false,
+  bugReportEnabled: import.meta.env.VITE_FORMS_ENABLED === 'true',
+  gdprRequestEnabled: import.meta.env.VITE_FORMS_ENABLED === 'true',
 } as const
 
 /**

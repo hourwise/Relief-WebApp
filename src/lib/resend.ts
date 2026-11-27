@@ -1,218 +1,160 @@
 /**
- * Email handling with Resend
- * ⚠️ API KEY MUST NEVER BE EXPOSED IN FRONTEND
- * This file contains placeholder functions that should call your backend
+ * Public-form client adapters.
+ *
+ * Resend is used only by the server-side Cloudflare Pages Functions in
+ * `functions/`; this module never reads or exposes a provider credential.
+ * Every submit goes through `submitPublicForm`, which POSTs JSON to the
+ * matching `/api/...` endpoint with the form fields, an empty honeypot and the
+ * Turnstile token, and returns a plain `{ success, error }` result.
  */
 
-import { APIResponse } from './types'
+import React from 'react'
 
-/**
- * ⚠️ SECURITY CRITICAL
- * Never expose the Resend API key in frontend code
- * All email sending must go through your backend server
- * The backend will validate, sanitize, and rate-limit requests
- */
+import { TURNSTILE_SITE_KEY } from './config'
+import type { APIResponse } from './types'
+import type {
+  BugReportFormValues,
+  ContactFormValues,
+  GDPRRequestFormValues,
+} from './validation'
 
-/**
- * Send a contact form email
- * This function should call your backend endpoint
- */
-export async function sendContactEmail(data: {
-  name: string
-  email: string
-  category: string
-  message: string
-}): Promise<APIResponse<{ messageId: string }>> {
+export async function submitPublicForm<T extends Record<string, unknown>>(
+  endpoint: string,
+  data: T,
+  turnstileToken: string,
+): Promise<APIResponse<{ reference?: string }>> {
   try {
-    void data
-    // TODO: Implement after backend is ready
-    // This will call your backend endpoint: /api/email/contact
-    // The backend will:
-    // 1. Validate the data server-side
-    // 2. Sanitize all inputs
-    // 3. Check rate limits by IP
-    // 4. Send via Resend API (never expose key to frontend)
-    // 5. Log submission to Supabase if enabled
-    // 6. Send confirmation to user
-
-    console.warn('sendContactEmail: Implementation pending - backend API not ready')
-    return {
-      success: false,
-      error: 'Email functionality not yet configured',
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...data, turnstileToken }),
+    })
+    const result = (await response.json().catch(() => ({}))) as {
+      ok?: boolean
+      reference?: string
+      error?: string
     }
-  } catch (error) {
-    console.error('Error sending contact email:', error)
-    return {
-      success: false,
-      error: 'Failed to send email',
+    if (!response.ok || result.ok !== true) {
+      return { success: false, error: result.error || 'The form could not be submitted.' }
     }
+    return { success: true, data: { reference: result.reference } }
+  } catch {
+    return { success: false, error: 'The form could not be submitted. Please try again later.' }
   }
 }
 
-/**
- * Send facility submission notification
- */
-export async function sendFacilitySubmission(data: {
-  facility_name: string
-  address: string
-  postcode: string
-  email?: string
-}): Promise<APIResponse<{ submissionId: string }>> {
-  try {
-    void data
-    // TODO: Implement after backend is ready
-    // This will call your backend endpoint: /api/email/facility-submission
-    // The backend will:
-    // 1. Validate the data server-side
-    // 2. Store in moderation queue (Supabase)
-    // 3. Send confirmation to submitter if email provided
-    // 4. Send notification to team
+/** Contact form → POST /api/contact */
+export const sendContactEmail = (
+  data: ContactFormValues,
+  turnstileToken = '',
+): Promise<APIResponse<{ reference?: string }>> => submitPublicForm('/api/contact', data, turnstileToken)
 
-    console.warn('sendFacilitySubmission: Implementation pending - backend API not ready')
-    return {
-      success: false,
-      error: 'Facility submission not yet configured',
-    }
-  } catch (error) {
-    console.error('Error sending facility submission:', error)
-    return {
-      success: false,
-      error: 'Failed to submit facility',
-    }
+/** Bug report form → POST /api/report-bug */
+export const sendBugReport = (
+  data: BugReportFormValues,
+  turnstileToken = '',
+): Promise<APIResponse<{ reference?: string }>> => submitPublicForm('/api/report-bug', data, turnstileToken)
+
+/** Data-rights form → POST /api/gdpr-request */
+export const sendGDPRRequest = (
+  data: GDPRRequestFormValues,
+  turnstileToken = '',
+): Promise<APIResponse<{ reference?: string }>> => submitPublicForm('/api/gdpr-request', data, turnstileToken)
+
+// Facility submissions and newsletter subscriptions stay switched off on the
+// website: facility submissions belong to the authenticated mobile-app flow,
+// and newsletter consent/moderation decisions have not been approved.
+
+export type TurnstileStatus = 'loading' | 'ready' | 'unconfigured' | 'error'
+
+interface TurnstileApi {
+  render: (
+    container: HTMLElement,
+    options: {
+      sitekey: string
+      callback: (token: string) => void
+      'expired-callback': () => void
+      'error-callback': () => void
+    },
+  ) => string
+  remove: (widgetId: string) => void
+  reset?: (widgetId: string) => void
+}
+
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi
   }
 }
 
-/**
- * Send bug report notification
- */
-export async function sendBugReport(data: {
-  platform: string
-  description: string
-  email?: string
-}): Promise<APIResponse<{ reportId: string }>> {
-  try {
-    void data
-    // TODO: Implement after backend is ready
-    // This will call your backend endpoint: /api/email/bug-report
-    // The backend will:
-    // 1. Validate the data server-side
-    // 2. Store bug report (Supabase)
-    // 3. Send confirmation to user if email provided
-    // 4. Send notification to team
+const TURNSTILE_SCRIPT_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
 
-    console.warn('sendBugReport: Implementation pending - backend API not ready')
-    return {
-      success: false,
-      error: 'Bug report not yet configured',
+/**
+ * Renders a Cloudflare Turnstile widget into `containerRef`, loading the
+ * Turnstile script only while the hook is mounted (i.e. only on the pages that
+ * show a form). Without a site key the widget is never requested and the
+ * caller gets `status: 'unconfigured'` so the page can fall back to email.
+ */
+export function useTurnstile(): {
+  containerRef: React.RefObject<HTMLDivElement>
+  token: string
+  status: TurnstileStatus
+  reset: () => void
+} {
+  const containerRef = React.useRef<HTMLDivElement>(null)
+  const widgetRef = React.useRef<string>()
+  const [token, setToken] = React.useState('')
+  const [status, setStatus] = React.useState<TurnstileStatus>(
+    TURNSTILE_SITE_KEY ? 'loading' : 'unconfigured',
+  )
+
+  React.useEffect(() => {
+    if (!TURNSTILE_SITE_KEY || !containerRef.current) return
+
+    const renderWidget = () => {
+      if (!containerRef.current || !window.turnstile || widgetRef.current) return
+      widgetRef.current = window.turnstile.render(containerRef.current, {
+        sitekey: TURNSTILE_SITE_KEY,
+        callback: (nextToken) => {
+          setToken(nextToken)
+          setStatus('ready')
+        },
+        'expired-callback': () => setToken(''),
+        'error-callback': () => {
+          setToken('')
+          setStatus('error')
+        },
+      })
     }
-  } catch (error) {
-    console.error('Error sending bug report:', error)
-    return {
-      success: false,
-      error: 'Failed to submit bug report',
+
+    if (window.turnstile) {
+      renderWidget()
+      return
     }
-  }
+
+    const existingScript = document.querySelector<HTMLScriptElement>('script[data-relief-turnstile]')
+    const script = existingScript || document.createElement('script')
+    if (!existingScript) {
+      script.src = TURNSTILE_SCRIPT_URL
+      script.async = true
+      script.defer = true
+      script.dataset.reliefTurnstile = 'true'
+      document.head.appendChild(script)
+    }
+    script.addEventListener('load', renderWidget)
+    return () => script.removeEventListener('load', renderWidget)
+  }, [])
+
+  React.useEffect(() => () => {
+    if (widgetRef.current && window.turnstile) window.turnstile.remove(widgetRef.current)
+  }, [])
+
+  // A Turnstile token is single-use: after a successful submit the widget is
+  // reset so the visitor can send again without reloading the page.
+  const reset = React.useCallback(() => {
+    setToken('')
+    if (widgetRef.current && window.turnstile?.reset) window.turnstile.reset(widgetRef.current)
+  }, [])
+
+  return { containerRef, token, status, reset }
 }
-
-/**
- * Send GDPR request confirmation
- */
-export async function sendGDPRRequest(data: {
-  name: string
-  email: string
-  request_type: string
-}): Promise<APIResponse<{ requestId: string }>> {
-  try {
-    void data
-    // TODO: Implement after backend is ready
-    // This will call your backend endpoint: /api/email/gdpr-request
-    // The backend will:
-    // 1. Validate the data server-side
-    // 2. Store GDPR request securely (Supabase)
-    // 3. Send confirmation email with reference number
-    // 4. Initiate proper GDPR workflow
-    // 5. Never expose personal data in emails
-
-    console.warn('sendGDPRRequest: Implementation pending - backend API not ready')
-    return {
-      success: false,
-      error: 'GDPR requests not yet configured',
-    }
-  } catch (error) {
-    console.error('Error sending GDPR request:', error)
-    return {
-      success: false,
-      error: 'Failed to submit GDPR request',
-    }
-  }
-}
-
-/**
- * Send email newsletter subscription
- */
-export async function subscribeNewsletter(email: string): Promise<APIResponse<void>> {
-  try {
-    void email
-    // TODO: Implement after backend is ready
-    // This will call your backend endpoint: /api/email/subscribe
-    // The backend will:
-    // 1. Validate email server-side
-    // 2. Check if already subscribed
-    // 3. Store in Supabase or email service
-    // 4. Send confirmation email
-
-    console.warn('subscribeNewsletter: Implementation pending - backend API not ready')
-    return {
-      success: false,
-      error: 'Newsletter subscription not yet configured',
-    }
-  } catch (error) {
-    console.error('Error subscribing to newsletter:', error)
-    return {
-      success: false,
-      error: 'Failed to subscribe',
-    }
-  }
-}
-
-/**
- * Email configuration documentation
- *
- * Required steps before using email functionality:
- *
- * 1. Create backend API endpoints:
- *    - POST /api/email/contact
- *    - POST /api/email/facility-submission
- *    - POST /api/email/bug-report
- *    - POST /api/email/gdpr-request
- *    - POST /api/email/subscribe
- *
- * 2. Backend should:
- *    - Validate all inputs with Zod
- *    - Sanitize text inputs
- *    - Implement rate limiting by IP
- *    - Use environment variables for Resend API key
- *    - Store submissions in Supabase (optional)
- *    - Send via Resend API
- *    - Log appropriately (never log sensitive data)
- *
- * 3. Intended architecture (do NOT put any Resend credential in frontend code):
- *
- *    Browser
- *      -> Cloudflare Worker / Pages Function (server-side endpoint)
- *      -> validation / anti-spam / rate limiting
- *      -> Resend
- *
- * 4. Set up final email addresses in Resend once the domain exists
- *    (potentially hello@, support@, privacy@, data@).
- *
- * 5. Configure CORS for the Worker endpoint
- *
- * 6. Add CSRF protection tokens
- *
- * 7. Consider adding:
- *    - Cloudflare Turnstile for CAPTCHA
- *    - Spam detection
- *    - IP reputation checking
- */
-
