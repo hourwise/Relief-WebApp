@@ -1,15 +1,12 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import Hero from '@/components/Hero'
-import { BRAND, BUSINESS_ADDRESS } from '@/lib/config'
+import { BUSINESS_ADDRESS } from '@/lib/config'
 import { AlertCircle } from 'lucide-react'
 
 const Privacy: React.FC = () => {
   const { t } = useTranslation()
-
-  React.useEffect(() => {
-    document.title = `${t('privacy.page_title')} | ${BRAND.name}`
-  }, [t])
 
   return (
     <div>
@@ -39,7 +36,7 @@ const Privacy: React.FC = () => {
 
             <section>
               <h2 className="text-2xl font-bold text-text-primary mb-4">This website</h2>
-              <p className="text-text-muted mb-4">The public website is an informational site about Relief. Contact, GDPR, Add Facility, and Report Bug forms are disabled; the site does not currently collect submissions through those forms. Visitors can contact Relief by email using the addresses published on the <a href="/contact" className="text-primary-dark hover:underline">Contact page</a>.</p>
+              <p className="text-text-muted mb-4">The public website is an informational site about Relief. Contact, GDPR, and Report Bug forms are disabled; the site does not currently collect submissions through those forms. Visitors can contact Relief by email using the addresses published on the <Link to="/contact" className="text-primary-dark hover:underline">Contact page</Link>.</p>
               <p className="text-text-muted mb-4">The website does not intentionally include an analytics package, advertising pixel, or dedicated crash-reporting SDK. No non-essential cookies are intentionally set by the site.</p>
               <p className="text-text-muted">The website is hosted and delivered through Cloudflare Pages and related Cloudflare DNS, CDN, security, and proxy services. The site currently loads fonts from Google Fonts, which causes your browser to make technical requests to Google’s font service. These providers’ own terms and notices govern their processing; no UK-only hosting or transfer guarantee is made here.</p>
             </section>
@@ -68,7 +65,7 @@ const Privacy: React.FC = () => {
             <section>
               <h2 className="text-2xl font-bold text-text-primary mb-4">Account deletion</h2>
               <p className="text-text-muted mb-4">Signed-in users can open <strong>Profile → Delete account</strong> in the app. Recent authentication and explicit confirmation are required. The app reports success only after the server confirms the account cleanup and sign-in account removal. Normally, governed account-linked application data is removed; public or canonical facility and provenance information may remain where appropriate with personal attribution removed or anonymised.</p>
-              <p className="text-text-muted">Accounts associated with subscription or payment-history records currently fail closed while retention and anonymisation treatment for that history remains unresolved. See the public <a href="/delete-account" className="text-primary-dark hover:underline">account-deletion page</a> for the full route and contact option. Deletion is not reported as successful in the blocked case.</p>
+              <p className="text-text-muted">Accounts associated with subscription or payment-history records currently fail closed while retention and anonymisation treatment for that history remains unresolved. See the public <Link to="/delete-account" className="text-primary-dark hover:underline">account-deletion page</Link> for the full route and contact option. Deletion is not reported as successful in the blocked case.</p>
             </section>
 
             <section>
@@ -90,7 +87,7 @@ const Privacy: React.FC = () => {
             <section>
               <h2 className="text-2xl font-bold text-text-primary mb-4">Your rights</h2>
               <p className="text-text-muted mb-3">Depending on the circumstances and applicable law, you may have rights to access, correct, erase, restrict, object to, or receive a copy of your personal information, and to withdraw consent where processing relies on consent. Some rights have conditions or exceptions.</p>
-              <p className="text-text-muted">See the <a href="/gdpr" className="text-primary-dark hover:underline">GDPR and data-rights page</a> or email <a href="mailto:privacy@findrelief.co.uk" className="text-primary-dark hover:underline">privacy@findrelief.co.uk</a>. You can also complain to the <a href="https://ico.org.uk/make-a-complaint/" className="text-primary-dark hover:underline">UK Information Commissioner’s Office</a>.</p>
+              <p className="text-text-muted">See the <Link to="/gdpr" className="text-primary-dark hover:underline">GDPR and data-rights page</Link> or email <a href="mailto:privacy@findrelief.co.uk" className="text-primary-dark hover:underline">privacy@findrelief.co.uk</a>. You can also complain to the <a href="https://ico.org.uk/make-a-complaint/" className="text-primary-dark hover:underline">UK Information Commissioner’s Office</a>.</p>
             </section>
           </div>
         </div>

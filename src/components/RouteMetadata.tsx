@@ -35,9 +35,20 @@ const RouteMetadata: React.FC = () => {
     const metadataFactory = PAGE_META_BY_ROUTE[normalizedPath]
 
     if (!metadataFactory) {
+      // Unknown path: no canonical and no per-page social metadata. Clear
+      // everything the valid branch writes so the previous page's description,
+      // og:* and twitter:* tags don't linger on the not-found page. (og:type
+      // and twitter:card are generic and stay.)
       document.title = `Page not found | ${BRAND.name}`
       setCanonical()
+      upsertMeta('name', 'description')
+      upsertMeta('property', 'og:title')
+      upsertMeta('property', 'og:description')
       upsertMeta('property', 'og:url')
+      upsertMeta('property', 'og:image')
+      upsertMeta('name', 'twitter:title')
+      upsertMeta('name', 'twitter:description')
+      upsertMeta('name', 'twitter:image')
       return
     }
 

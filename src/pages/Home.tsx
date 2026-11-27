@@ -12,11 +12,6 @@ import { BRAND, ROUTES, APP_STORE_LINKS } from '@/lib/config'
 const Home: React.FC = () => {
   const { t } = useTranslation()
 
-  React.useEffect(() => {
-    const title = `${t('home.hero_title')} | ${BRAND.name}`
-    document.title = title
-  }, [t])
-
   const features = [
     {
       icon: MapPin,

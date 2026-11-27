@@ -1,15 +1,10 @@
 import React from 'react'
-import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import Hero from '@/components/Hero'
-import { BRAND, BUSINESS_ADDRESS } from '@/lib/config'
+import { BUSINESS_ADDRESS } from '@/lib/config'
 import { AlertCircle } from 'lucide-react'
 
 const Terms: React.FC = () => {
-  const { t } = useTranslation()
-
-  React.useEffect(() => {
-    document.title = `${t('nav.terms')} | ${BRAND.name}`
-  }, [t])
 
   return (
     <div>
@@ -94,7 +89,7 @@ const Terms: React.FC = () => {
             <section>
               <h2 className="text-2xl font-bold text-text-primary mb-4">Contact</h2>
               <p className="text-text-muted">
-                For general or business enquiries, email <a href="mailto:hello@findrelief.co.uk" className="text-primary-dark hover:underline">hello@findrelief.co.uk</a>. For support, use <a href="mailto:support@findrelief.co.uk" className="text-primary-dark hover:underline">support@findrelief.co.uk</a>. Privacy and account-deletion information is available through the <a href="/privacy" className="text-primary-dark hover:underline">Privacy Policy</a>, <a href="/gdpr" className="text-primary-dark hover:underline">data-rights page</a>, and <a href="/delete-account" className="text-primary-dark hover:underline">account-deletion page</a>.
+                For general or business enquiries, email <a href="mailto:hello@findrelief.co.uk" className="text-primary-dark hover:underline">hello@findrelief.co.uk</a>. For support, use <a href="mailto:support@findrelief.co.uk" className="text-primary-dark hover:underline">support@findrelief.co.uk</a>. Privacy and account-deletion information is available through the <Link to="/privacy" className="text-primary-dark hover:underline">Privacy Policy</Link>, <Link to="/gdpr" className="text-primary-dark hover:underline">data-rights page</Link>, and <Link to="/delete-account" className="text-primary-dark hover:underline">account-deletion page</Link>.
               </p>
             </section>
           </div>

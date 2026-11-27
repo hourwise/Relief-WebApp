@@ -1,17 +1,10 @@
 import React from 'react'
-import { useTranslation } from 'react-i18next'
 import Hero from '@/components/Hero'
-import { BRAND } from '@/lib/config'
 
 /**
  * Blog index page
  */
 const BlogIndex: React.FC = () => {
-  const { t } = useTranslation()
-  React.useEffect(() => {
-    document.title = `${t('nav.blog')} | ${BRAND.name}`
-  }, [t])
-
   const blogCategories = [
     'accessibility',
     'travel-confidence',

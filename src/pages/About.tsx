@@ -1,17 +1,12 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import Hero from '@/components/Hero'
-import { BRAND } from '@/lib/config'
 
 /**
  * About page - company story and mission
  */
 const About: React.FC = () => {
   const { t } = useTranslation()
-  React.useEffect(() => {
-    document.title = `${t('about.page_title')} | ${BRAND.name}`
-  }, [t])
-
   return (
     <div>
       <Hero

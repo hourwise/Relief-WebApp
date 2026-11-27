@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
 interface HeroProps {
   title: string
@@ -66,12 +67,23 @@ const Hero: React.FC<HeroProps> = ({
 
             <div className="flex flex-wrap gap-4 justify-center lg:justify-start animate-fade-in" style={{ animationDelay: '0.4s' }}>
               {cta && (
-                <a
-                  href={cta.href}
-                  className={getButtonClass(cta.variant)}
-                >
-                  {cta.label}
-                </a>
+                // Internal routes (rooted hrefs) go through the router so they
+                // don't force a full page reload; anything else is a plain link.
+                cta.href.startsWith('/') ? (
+                  <Link
+                    to={cta.href}
+                    className={getButtonClass(cta.variant)}
+                  >
+                    {cta.label}
+                  </Link>
+                ) : (
+                  <a
+                    href={cta.href}
+                    className={getButtonClass(cta.variant)}
+                  >
+                    {cta.label}
+                  </a>
+                )
               )}
               {children}
             </div>

@@ -1,17 +1,10 @@
 import React from 'react'
-import { useTranslation } from 'react-i18next'
 import Hero from '@/components/Hero'
-import { BRAND } from '@/lib/config'
 
 /**
  * Press/Media Kit page
  */
 const Press: React.FC = () => {
-  const { t } = useTranslation()
-  React.useEffect(() => {
-    document.title = `${t('nav.press')} | ${BRAND.name}`
-  }, [t])
-
   return (
     <div>
       <Hero

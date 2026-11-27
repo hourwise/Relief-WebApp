@@ -2,7 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import Hero from '@/components/Hero'
-import { BRAND, ROUTES } from '@/lib/config'
+import { ROUTES } from '@/lib/config'
 import { Database, MapPin, ShieldCheck, AlertCircle, ArrowRight } from 'lucide-react'
 
 /**
@@ -10,10 +10,6 @@ import { Database, MapPin, ShieldCheck, AlertCircle, ArrowRight } from 'lucide-r
  */
 const DataSources: React.FC = () => {
   const { t } = useTranslation()
-
-  React.useEffect(() => {
-    document.title = `${t('data.page_title')} | ${BRAND.name}`
-  }, [t])
 
   return (
     <div>

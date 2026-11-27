@@ -74,7 +74,7 @@ export const PAGE_META = {
     description: BRAND.description,
   }),
   about: () => generateSEOMetadata({
-    title: 'About Us',
+    title: 'About Relief',
     description: 'Learn the story behind Relief and our mission to help everyone find dignity and accessibility.',
   }),
   privacy: () => generateSEOMetadata({
@@ -94,7 +94,7 @@ export const PAGE_META = {
     description: 'Learn how to delete a Relief account in the app or contact Relief if you need help.',
   }),
   contact: () => generateSEOMetadata({
-    title: 'Contact Us',
+    title: 'Contact Relief',
     description: 'Get in touch with the Relief team. We\'d love to hear from you.',
   }),
   support: () => generateSEOMetadata({
@@ -104,10 +104,6 @@ export const PAGE_META = {
   data: () => generateSEOMetadata({
     title: 'Data & Sources',
     description: 'Learn where Relief facility information comes from and how we track its sources.',
-  }),
-  addFacility: () => generateSEOMetadata({
-    title: 'Add a Facility',
-    description: 'Suggest a new facility to Relief.',
   }),
   reportBug: () => generateSEOMetadata({
     title: 'Report a Bug',
@@ -134,13 +130,14 @@ export const PAGE_META_BY_ROUTE: Record<string, () => SEOMetadata> = {
   [ROUTES.terms]: PAGE_META.terms,
   [ROUTES.gdpr]: PAGE_META.gdpr,
   [ROUTES.deleteAccount]: PAGE_META.deleteAccount,
-  [ROUTES.addFacility]: PAGE_META.addFacility,
   [ROUTES.reportBug]: PAGE_META.reportBug,
   // The blog route only exists while FEATURES.blogEnabled is on. Registering its
   // metadata while the flag is off would give a /blog visit — which falls through to
   // NotFound — a real title, description and canonical URL for a route that is not live.
   ...(FEATURES.blogEnabled ? { [ROUTES.blog]: PAGE_META.blog } : {}),
   [ROUTES.press]: PAGE_META.press,
-  // ROUTES.social and ROUTES.notFound are deliberately absent: neither is indexed.
+  // ROUTES.notFound is deliberately absent: it is not routed and not indexed.
+  // /add-facility and /social were removed from the site for v1, so visits to
+  // them fall through to NotFound and get the reset (no-index-style) metadata.
 }
 

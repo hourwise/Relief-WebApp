@@ -1,13 +1,9 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import Hero from '@/components/Hero'
-import { BRAND, ROUTES } from '@/lib/config'
+import { ROUTES } from '@/lib/config'
 
 const DeleteAccount: React.FC = () => {
-  React.useEffect(() => {
-    document.title = `Delete a Relief Account | ${BRAND.name}`
-  }, [])
-
   return (
     <div>
       <Hero

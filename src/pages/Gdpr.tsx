@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import Hero from '@/components/Hero'
 import { CheckCircle } from 'lucide-react'
-import { BRAND, FEATURES, ROUTES } from '@/lib/config'
+import { FEATURES, ROUTES } from '@/lib/config'
 import { sendGDPRRequest, useTurnstile } from '@/lib/resend'
 import { gdprRequestFormSchema, type GDPRRequestFormValues } from '@/lib/validation'
 
@@ -125,10 +125,6 @@ const GdprRequestForm: React.FC = () => {
 
 const Gdpr: React.FC = () => {
   const { t } = useTranslation()
-
-  React.useEffect(() => {
-    document.title = `${t('gdpr.page_title')} | ${BRAND.name}`
-  }, [t])
 
   const rights = [
     { title: 'Access', description: 'Ask whether Relief processes your personal information and request a copy of it.' },

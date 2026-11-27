@@ -26,7 +26,8 @@ const Footer: React.FC = () => {
       links: [
         { label: 'Help Centre', path: ROUTES.support },
         { label: 'Report a Bug', path: ROUTES.reportBug },
-        { label: 'Add a Facility', path: ROUTES.addFacility },
+        // No "Add a Facility" link: facility submissions happen in the app, and
+        // the web community section is a later release.
       ],
     },
     {

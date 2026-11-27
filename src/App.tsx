@@ -9,11 +9,9 @@ import Contact from '@/pages/Contact'
 import Support from '@/pages/Support'
 import DataSources from '@/pages/DataSources'
 import DeleteAccount from '@/pages/DeleteAccount'
-import AddFacility from '@/pages/AddFacility'
 import ReportBug from '@/pages/ReportBug'
 import BlogIndex from '@/pages/BlogIndex'
 import Press from '@/pages/Press'
-import Social from '@/pages/Social'
 import NotFound from '@/pages/NotFound'
 import { ROUTES, FEATURES } from '@/lib/config'
 
@@ -35,12 +33,12 @@ function App() {
           <Route path={ROUTES.support} element={<Support />} />
           <Route path={ROUTES.data} element={<DataSources />} />
           <Route path={ROUTES.deleteAccount} element={<DeleteAccount />} />
-          <Route path={ROUTES.addFacility} element={<AddFacility />} />
           <Route path={ROUTES.reportBug} element={<ReportBug />} />
           {/* Blog is feature-flagged: with the flag off, /blog falls through to NotFound */}
           {FEATURES.blogEnabled && <Route path={ROUTES.blog} element={<BlogIndex />} />}
           <Route path={ROUTES.press} element={<Press />} />
-          <Route path={ROUTES.social} element={<Social />} />
+          {/* /add-facility and /social were removed for v1: facility submissions happen
+              in the app, and nothing links to /social. Visitors get NotFound. */}
 
           {/* TODO: Implement in Phase 4 */}
           {/* <Route path={ROUTES.blogPost} element={<BlogPost />} /> */}

@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import Hero from '@/components/Hero'
-import { BRAND, ROUTES } from '@/lib/config'
+import { ROUTES } from '@/lib/config'
 import { ChevronDown } from 'lucide-react'
 
 /**
@@ -11,10 +11,6 @@ import { ChevronDown } from 'lucide-react'
 const Support: React.FC = () => {
   const { t } = useTranslation()
   const [openFAQ, setOpenFAQ] = useState<number | null>(0)
-
-  React.useEffect(() => {
-    document.title = `${t('support.page_title')} | ${BRAND.name}`
-  }, [t])
 
   const faqs = [
     {

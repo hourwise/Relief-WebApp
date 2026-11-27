@@ -15,8 +15,7 @@
     "support": "Support",
     "data": "Data & Sources",
     "blog": "Blog",
-    "press": "Press",
-    "social": "Social"
+    "press": "Press"
   },
   "buttons": {
     "coming_soon": "Coming Soon",
@@ -26,7 +25,6 @@
     "get_started": "Get Started",
     "contact_us": "Contact Us",
     "back": "Back",
-    "submit": "Submit",
     "cancel": "Cancel",
     "close": "Close",
     "menu": "Menu",
@@ -173,37 +171,11 @@
     "contact_support": "Contact our support team"
   },
   "forms": {
-    "required": "This field is required",
-    "invalid_email": "Please enter a valid email address",
-    "add_facility": "Add a Facility",
-    "facility_name": "Facility Name",
-    "address": "Address",
-    "postcode": "Postcode",
-    "town_city": "Town/City",
-    "latitude": "Latitude (Optional)",
-    "longitude": "Longitude (Optional)",
-    "access_type": "Access Type",
-    "opening_hours": "Opening Hours",
-    "free_or_paid": "Free or Paid?",
-    "accessible_toilet": "Accessible Toilet",
-    "wheelchair_access": "Wheelchair Access",
-    "radar_key": "RADAR Key",
-    "baby_changing": "Baby Changing",
-    "changing_places": "Changing Places",
-    "privacy_notes": "Privacy Notes",
-    "cleanliness_notes": "Cleanliness Notes",
-    "photos": "Photos (Optional)",
-    "submitter_name": "Your Name (Optional)",
-    "submitter_email": "Your Email (Optional)",
-    "consent": "I consent to my submission being reviewed and potentially used",
-    "submit": "Submit Facility",
-    "thank_you": "Thank you for your submission!",
     "report_bug": "Report a Bug",
     "device_model": "Device Model (Optional)",
     "app_version": "App Version (Optional)",
     "description": "Description",
     "steps_to_reproduce": "Steps to Reproduce",
-    "screenshot": "Screenshot (Optional)",
     "submit_report": "Submit Report",
     "platform": "Platform",
     "optional": "(optional)",
@@ -240,4 +212,3 @@
   "loading": "Loading...",
   "no_results": "No results found"
 }
-

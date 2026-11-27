@@ -3,7 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import Hero from '@/components/Hero'
-import { BRAND, BUSINESS_ADDRESS, FEATURES } from '@/lib/config'
+import { BUSINESS_ADDRESS, FEATURES } from '@/lib/config'
 import { sendContactEmail, useTurnstile } from '@/lib/resend'
 import { contactFormSchema, type ContactFormValues } from '@/lib/validation'
 import { Database, Mail, MessageCircle, ShieldCheck } from 'lucide-react'
@@ -120,10 +120,6 @@ const ContactForm: React.FC = () => {
 
 const Contact: React.FC = () => {
   const { t } = useTranslation()
-
-  React.useEffect(() => {
-    document.title = `${t('contact.page_title')} | ${BRAND.name}`
-  }, [t])
 
   const routes = [
     { icon: Mail, title: 'General and business enquiries', email: 'hello@findrelief.co.uk', description: 'Questions about Relief, the project, or potential business enquiries.' },

@@ -9,10 +9,6 @@ import { ROUTES, FEATURES } from '@/lib/config'
 const NotFound: React.FC = () => {
   const { t } = useTranslation()
 
-  React.useEffect(() => {
-    document.title = '404 - Page Not Found | Relief'
-  }, [])
-
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-background to-white px-4">
       <div className="text-center max-w-md">

@@ -94,11 +94,9 @@ export const ROUTES = {
   support: '/support',
   data: '/data',
   deleteAccount: '/delete-account',
-  addFacility: '/add-facility',
   reportBug: '/report-bug',
   blog: '/blog',
   blogPost: '/blog/:slug',
-  social: '/social',
   press: '/press',
   notFound: '/404',
 } as const
