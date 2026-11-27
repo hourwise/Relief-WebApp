@@ -13,6 +13,8 @@ const DeleteAccount: React.FC = () => {
 
       <section className="py-16 md:py-24 bg-white">
         <div className="section-container max-w-3xl">
+          <p className="text-sm text-text-muted mb-8">Last updated: 27 November 2026</p>
+
           <div className="mb-10 rounded-card border-l-4 border-primary bg-primary/5 p-6">
             <h2 className="text-xl font-semibold text-text-primary mb-2">The in-app route</h2>
             <p className="text-text-muted">
@@ -24,7 +26,7 @@ const DeleteAccount: React.FC = () => {
             <section>
               <h2 className="text-2xl font-bold text-text-primary mb-4">What is normally removed</h2>
               <p className="text-text-muted mb-4">
-                After the server confirms a successful deletion, Relief normally removes the sign-in account and governed application data linked to it. This can include account and profile information, saved favourites, account-linked community submissions and reports, corrections, access-code contributions, badges, saved settings, and related user-owned application records.
+                After the server confirms a successful deletion, Relief normally removes the sign-in account and governed application data linked to it. This can include account and profile information, saved favourites, account-linked community submissions and reports (including the location recorded with a facility submission), corrections, access-code contributions, badges, saved settings, and related user-owned application records.
               </p>
               <p className="text-text-muted">
                 The app does not treat the request as complete until the server-side cleanup and account removal have succeeded. Requesting deletion is not the same as signing out or temporarily disabling an account.

@@ -142,10 +142,14 @@ const Gdpr: React.FC = () => {
 
       <section className="py-16 md:py-24 bg-white">
         <div className="section-container max-w-3xl">
-          <div className="mb-8 p-4 md:p-6 bg-warning/10 border-l-4 border-warning rounded">
-            <p className="font-semibold text-text-primary">LEGAL REVIEW REQUIRED</p>
-            <p className="text-sm text-text-muted mt-2">This page explains the current self-service and email routes. Final legal review of operator, provider, and retention wording remains outstanding.</p>
-          </div>
+          {FEATURES.legalReviewPending && (
+            <div className="mb-8 p-4 md:p-6 bg-warning/10 border-l-4 border-warning rounded">
+              <p className="font-semibold text-text-primary">LEGAL REVIEW REQUIRED</p>
+              <p className="text-sm text-text-muted mt-2">This page explains the current self-service and email routes. Final legal review of operator, provider, and retention wording remains outstanding.</p>
+            </div>
+          )}
+
+          <p className="text-sm text-text-muted mb-8">Last updated: 27 November 2026</p>
 
           <section className="mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-text-primary mb-8">Your data rights</h2>
@@ -161,6 +165,7 @@ const Gdpr: React.FC = () => {
               ))}
             </div>
             <p className="text-text-muted mt-6">These rights are not absolute and may not apply in every circumstance.</p>
+            <p className="text-text-muted mt-3">Relief sends no marketing communications, so there is nothing to unsubscribe from; any email tied to your account is transactional — sign-in help and replies to your requests. For how long Relief keeps account-linked records, see the <Link to={ROUTES.privacy} className="text-primary-dark hover:underline">Privacy Policy</Link>.</p>
           </section>
 
           <section className="rounded-card bg-primary-dark/5 p-6 md:p-8 mb-10">

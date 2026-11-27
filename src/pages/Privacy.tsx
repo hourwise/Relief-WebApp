@@ -2,7 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import Hero from '@/components/Hero'
-import { BUSINESS_ADDRESS } from '@/lib/config'
+import { BUSINESS_ADDRESS, FEATURES } from '@/lib/config'
 import { AlertCircle } from 'lucide-react'
 
 const Privacy: React.FC = () => {
@@ -14,23 +14,25 @@ const Privacy: React.FC = () => {
 
       <section className="py-16 md:py-24 bg-white">
         <div className="section-container max-w-3xl">
-          <div className="mb-8 p-4 md:p-6 bg-warning/10 border-l-4 border-warning rounded flex gap-4">
-            <AlertCircle className="w-6 h-6 text-warning flex-shrink-0 mt-0.5" aria-hidden="true" />
-            <div>
-              <p className="font-semibold text-text-primary">LEGAL REVIEW REQUIRED</p>
-              <p className="text-sm text-text-muted mt-2">
-                This page describes the current product and service position. Final legal review of the operator details, provider arrangements, and retention wording remains outstanding.
-              </p>
+          {FEATURES.legalReviewPending && (
+            <div className="mb-8 p-4 md:p-6 bg-warning/10 border-l-4 border-warning rounded flex gap-4">
+              <AlertCircle className="w-6 h-6 text-warning flex-shrink-0 mt-0.5" aria-hidden="true" />
+              <div>
+                <p className="font-semibold text-text-primary">LEGAL REVIEW REQUIRED</p>
+                <p className="text-sm text-text-muted mt-2">
+                  This page describes the current product and service position. Final legal review of the operator details, provider arrangements, and retention wording remains outstanding.
+                </p>
+              </div>
             </div>
-          </div>
+          )}
 
-          <p className="text-sm text-text-muted mb-8">Last updated: 18 August 2026</p>
+          <p className="text-sm text-text-muted mb-8">Last updated: 27 November 2026</p>
 
           <div className="space-y-12">
             <section>
               <h2 className="text-2xl font-bold text-text-primary mb-4">Who is responsible for your information?</h2>
               <p className="text-text-muted mb-3">Relief is operated by <strong>Phil Geran trading as PCGsoft</strong>, a UK sole trader.</p>
-              <p className="text-text-muted mb-3">For privacy and data-protection questions, email <a href="mailto:privacy@findrelief.co.uk" className="text-primary-dark hover:underline">privacy@findrelief.co.uk</a>.</p>
+              <p className="text-text-muted mb-3">For privacy and data-protection questions, email <a href="mailto:privacy@findrelief.co.uk" className="text-primary-dark hover:underline">privacy@findrelief.co.uk</a>. For questions from app stores or general support, use <a href="mailto:support@findrelief.co.uk" className="text-primary-dark hover:underline">support@findrelief.co.uk</a>.</p>
               {BUSINESS_ADDRESS ? <address className="text-text-muted not-italic whitespace-pre-line">{BUSINESS_ADDRESS}</address> : <p className="text-text-muted">The public business address is supplied through private production configuration.</p>}
             </section>
 
@@ -43,12 +45,15 @@ const Privacy: React.FC = () => {
 
             <section>
               <h2 className="text-2xl font-bold text-text-primary mb-4">Account information</h2>
-              <p className="text-text-muted">When you use the Relief mobile app, it currently processes Supabase email/password authentication, the account email or auth identity, display name and profile information, and a locally persisted authenticated session. These details support sign-in, account settings, and user-linked features.</p>
+              <p className="text-text-muted mb-4">An account is optional. You can search for and view facilities in the Relief mobile app without signing in; the app uses Supabase email/password authentication, and the account email or auth identity, display name and profile information are processed only for signed-in users, to support sign-in, account settings, and user-linked features. The sign-in session is stored on your device in the app’s standard local storage.</p>
+              <p className="text-text-muted">Relief’s mobile-app backend (account information and user-linked records) is hosted by Supabase in the EU (region eu-central-1). Supabase acts as a data processor acting on Relief’s instruction; its privacy notice is at <a href="https://supabase.com/privacy-policy" className="text-primary-dark hover:underline">supabase.com/privacy-policy</a>, and its subprocessor list and Relief’s data-processing agreement with it are available on request. No UK-only hosting or transfer guarantee beyond the EU region is stated here.</p>
             </section>
 
             <section>
               <h2 className="text-2xl font-bold text-text-primary mb-4">Location and facility discovery</h2>
-              <p className="text-text-muted">The mobile app may use foreground device location, including fine or coarse location where available, to find and sort nearby public facilities. Location coordinates may be sent to Relief’s Supabase-backed facility queries or nearest-facility service for that search. The current product does not describe this as continuous or background tracking.</p>
+              <p className="text-text-muted mb-4">The mobile app may use foreground device location, including fine or coarse location where available, to find and sort nearby public facilities. Location coordinates may be sent to Relief’s Supabase-backed facility queries or nearest-facility service for that search. The current product does not describe this as continuous or background tracking.</p>
+              <p className="text-text-muted mb-4">Search and map-view coordinates are used for that request and are not written to Relief’s facility database. If you submit a new facility, the coordinates captured at submission become part of the proposed facility record and are kept with your account until you delete it.</p>
+              <p className="text-text-muted">Search text you type is sent to our backend to produce results and is not stored in Relief’s own tables. To limit abuse, the type of action, your account identifier and a timestamp are recorded for a rolling window.</p>
             </section>
 
             <section>
@@ -59,7 +64,8 @@ const Privacy: React.FC = () => {
 
             <section>
               <h2 className="text-2xl font-bold text-text-primary mb-4">Maps and external navigation</h2>
-              <p className="text-text-muted">The mobile app can hand map or directions requests to Google Maps on Android. Google’s own services may process information under Google’s terms and privacy notices when you use that handoff. Relief does not control those external services.</p>
+              <p className="text-text-muted mb-4">The app embeds the Google Maps SDK for Android to display maps and your approximate position; the SDK’s own processing is governed by Google’s terms and privacy notice (<a href="https://policies.google.com/privacy" className="text-primary-dark hover:underline">policies.google.com/privacy</a>). The app may also convert your current coordinates into a place label using the device geocoder.</p>
+              <p className="text-text-muted">The mobile app can also hand map or directions requests to Google Maps on Android. Google’s own services may process information under Google’s terms and privacy notices when you use that handoff. Relief does not control those external services.</p>
             </section>
 
             <section>
@@ -79,9 +85,20 @@ const Privacy: React.FC = () => {
             </section>
 
             <section>
+              <h2 className="text-2xl font-bold text-text-primary mb-4">Children</h2>
+              <p className="text-text-muted">The Service is not directed at children under 13 and we do not knowingly design features for them. If we learn a child under 13 has created an account, contact us at <a href="mailto:privacy@findrelief.co.uk" className="text-primary-dark hover:underline">privacy@findrelief.co.uk</a> and we will delete it.</p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-bold text-text-primary mb-4">How long app data is kept</h2>
+              <p className="text-text-muted mb-4">Account-linked records (favourites, submissions, corrections, reports) are kept until you delete your account. Temporary reports stop being shown after their expiry period (one to twenty-four hours depending on type) but are retained, marked expired, until account deletion.</p>
+              <p className="text-text-muted">Supabase request-log retention: <strong>[RETENTION PERIOD — OWNER TO SET]</strong>. Supabase backup retention: <strong>[RETENTION PERIOD — OWNER TO SET]</strong>.</p>
+            </section>
+
+            <section>
               <h2 className="text-2xl font-bold text-text-primary mb-4">Email correspondence and retention</h2>
               <p className="text-text-muted mb-4">If you email hello@findrelief.co.uk, support@findrelief.co.uk, privacy@findrelief.co.uk, or data@findrelief.co.uk, Relief may process the sender name, sender email address, message contents, attachments, and other information you choose to provide. This may be used to respond to support, privacy, deletion, facility, or data-source enquiries.</p>
-              <p className="text-text-muted">Direct email may be handled through Cloudflare Email Routing and destination mailboxes used to receive correspondence. We keep correspondence only for as long as reasonably needed for the enquiry, support issue, legal obligation, dispute, or appropriate business record. Specific retention periods and final provider/transfer arrangements remain subject to legal review; no arbitrary fixed period is stated here.</p>
+              <p className="text-text-muted">Direct email may be handled through Cloudflare Email Routing and destination mailboxes used to receive correspondence. We keep correspondence only for as long as reasonably needed for the enquiry, support issue, legal obligation, dispute, or appropriate business record. Correspondence retention period: <strong>[RETENTION PERIOD — OWNER TO SET]</strong>.</p>
             </section>
 
             <section>

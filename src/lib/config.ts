@@ -54,6 +54,11 @@ export const FEATURES = {
   // must never exist in browser code (anything VITE_ is exposed to the client).
   contactFormEnabled: import.meta.env.VITE_FORMS_ENABLED === 'true',
   addFacilityEnabled: false,
+  // Shows the "LEGAL REVIEW REQUIRED" banners on Privacy, Terms and GDPR.
+  // Once the owner approves the legal wording (see
+  // docs/store/LEGAL_CHANGES_FOR_APPROVAL.md), change this one line to false
+  // and the banners disappear from all three pages.
+  legalReviewPending: true,
   bugReportEnabled: import.meta.env.VITE_FORMS_ENABLED === 'true',
   gdprRequestEnabled: import.meta.env.VITE_FORMS_ENABLED === 'true',
 } as const
