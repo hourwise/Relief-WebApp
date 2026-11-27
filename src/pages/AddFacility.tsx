@@ -201,12 +201,14 @@ const AddFacility: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <input
                     type="text"
+                    aria-label={t('forms.submitter_name')}
                     placeholder={t('forms.submitter_name')}
                     className="px-4 py-2 border border-gray-300 rounded-button focus:outline-none focus:ring-2 focus:ring-primary-light"
                     disabled
                   />
                   <input
                     type="email"
+                    aria-label={t('forms.submitter_email')}
                     placeholder={t('forms.submitter_email')}
                     className="px-4 py-2 border border-gray-300 rounded-button focus:outline-none focus:ring-2 focus:ring-primary-light"
                     disabled

@@ -72,6 +72,7 @@ const Home: React.FC = () => {
           variant: 'primary',
         }}
         image="/media/relief-screen-background.jpeg"
+        imageAlt="Illustrative Relief artwork used while the app interface is still in development."
         imageNote={t('home.hero_image_note')}
         transparent
         compact

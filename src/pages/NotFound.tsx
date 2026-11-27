@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ROUTES } from '@/lib/config'
+import { ROUTES, FEATURES } from '@/lib/config'
 
 /**
  * 404 Not Found page
@@ -48,12 +48,23 @@ const NotFound: React.FC = () => {
               {t('nav.about')}
             </Link>
             <span className="text-text-muted hidden sm:inline">•</span>
-            <Link
-              to={ROUTES.blog}
-              className="text-primary-dark hover:text-primary-light transition"
-            >
-              {t('nav.blog')}
-            </Link>
+            {/* /blog is feature-flagged off, so the third explore link points at home
+                instead of a route that falls through to this 404 page. */}
+            {FEATURES.blogEnabled ? (
+              <Link
+                to={ROUTES.blog}
+                className="text-primary-dark hover:text-primary-light transition"
+              >
+                {t('nav.blog')}
+              </Link>
+            ) : (
+              <Link
+                to={ROUTES.home}
+                className="text-primary-dark hover:text-primary-light transition"
+              >
+                {t('nav.home')}
+              </Link>
+            )}
             <span className="text-text-muted hidden sm:inline">•</span>
             <Link
               to={ROUTES.contact}

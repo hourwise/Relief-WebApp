@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# Server-side form endpoints; nothing here should be indexed.
+Disallow: /api/
 
 Sitemap: https://findrelief.co.uk/sitemap.xml

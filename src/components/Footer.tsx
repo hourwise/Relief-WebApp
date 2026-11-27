@@ -60,9 +60,9 @@ const Footer: React.FC = () => {
           {/* Links Sections */}
           {footerSections.map((section) => (
             <div key={section.title}>
-              <h4 className="text-text-primary font-bold mb-6 uppercase tracking-wider text-xs">
+              <h3 className="text-text-primary font-bold mb-6 uppercase tracking-wider text-xs">
                 {section.title}
-              </h4>
+              </h3>
               <ul className="space-y-4">
                 {section.links.map((link) => (
                   <li key={link.path}>

@@ -25,9 +25,9 @@ const Social: React.FC = () => {
         <div className="section-container max-w-3xl">
           {/* Social Links - coming soon */}
           <div className="card p-8 md:p-12 text-center mb-16">
-            <h3 className="text-xl font-semibold text-text-primary mb-3">
+            <h2 className="text-xl font-semibold text-text-primary mb-3">
               We're not on social media yet
-            </h3>
+            </h2>
             <p className="text-text-muted max-w-2xl mx-auto leading-relaxed">
               Relief doesn't have live social accounts yet. When we launch them, we'll add links here
               along with updates and accessibility tips.

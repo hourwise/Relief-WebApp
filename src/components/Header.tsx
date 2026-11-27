@@ -50,7 +50,7 @@ const Header: React.FC = () => {
             <div className="absolute inset-0 bg-secondary/15 blur-xl rounded-2xl scale-110 group-hover:bg-secondary/25 transition-all duration-500" />
             <img
               src="/media/relief-logo.jpeg"
-              alt={BRAND.name}
+              alt=""
               className="relative w-28 md:w-36 h-auto rounded-xl object-contain border-2 border-white/50 shadow-sm"
             />
           </div>

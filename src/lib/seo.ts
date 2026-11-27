@@ -3,7 +3,7 @@
  */
 
 import { SEOMetadata } from './types'
-import { BRAND, SEO_DEFAULTS, ROUTES } from './config'
+import { BRAND, FEATURES, SEO_DEFAULTS, ROUTES } from './config'
 
 /**
  * Generate SEO metadata for pages
@@ -136,7 +136,11 @@ export const PAGE_META_BY_ROUTE: Record<string, () => SEOMetadata> = {
   [ROUTES.deleteAccount]: PAGE_META.deleteAccount,
   [ROUTES.addFacility]: PAGE_META.addFacility,
   [ROUTES.reportBug]: PAGE_META.reportBug,
-  [ROUTES.blog]: PAGE_META.blog,
+  // The blog route only exists while FEATURES.blogEnabled is on. Registering its
+  // metadata while the flag is off would give a /blog visit — which falls through to
+  // NotFound — a real title, description and canonical URL for a route that is not live.
+  ...(FEATURES.blogEnabled ? { [ROUTES.blog]: PAGE_META.blog } : {}),
   [ROUTES.press]: PAGE_META.press,
+  // ROUTES.social and ROUTES.notFound are deliberately absent: neither is indexed.
 }
 
