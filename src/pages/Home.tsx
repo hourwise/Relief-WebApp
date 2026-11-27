@@ -1,10 +1,10 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
-import { MapPin, Map, Shield, Clock, Navigation, Heart, Download, ArrowRight } from 'lucide-react'
+import { MapPin, Map, Shield, Clock, Navigation, Heart, Download } from 'lucide-react'
 import Hero from '@/components/Hero'
 import FeatureCard from '@/components/FeatureCard'
 import ReliefMediaShowcase, { ReliefMediaItem } from '@/components/ReliefMediaShowcase'
-import { BRAND, ROUTES } from '@/lib/config'
+import { BRAND, ROUTES, APP_STORE_LINKS } from '@/lib/config'
 
 /**
  * Home page - landing page for Relief
@@ -155,20 +155,24 @@ const Home: React.FC = () => {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <span
-                  className="btn-secondary w-full sm:w-auto px-10 py-4 text-lg flex items-center justify-center gap-2 opacity-90 cursor-default"
-                  aria-disabled="true"
-                >
-                  <Download className="w-5 h-5" />
-                  {t('home.android_coming_soon')}
-                </span>
-                <span
-                  className="btn-outline border-white text-white w-full sm:w-auto px-10 py-4 text-lg flex items-center justify-center gap-2 opacity-90 cursor-default"
-                  aria-disabled="true"
-                >
-                  <ArrowRight className="w-5 h-5" />
+                {APP_STORE_LINKS.android ? (
+                  <a
+                    href={APP_STORE_LINKS.android}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-secondary w-full sm:w-auto px-10 py-4 text-lg flex items-center justify-center gap-2"
+                  >
+                    <Download className="w-5 h-5" />
+                    {t('home.google_play')}
+                  </a>
+                ) : (
+                  <p className="text-lg font-semibold text-white">
+                    {t('home.android_coming_soon')}
+                  </p>
+                )}
+                <p className="text-white/80">
                   {t('home.ios_coming_later')}
-                </span>
+                </p>
               </div>
             </div>
           </div>

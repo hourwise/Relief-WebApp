@@ -15,7 +15,7 @@ import BlogIndex from '@/pages/BlogIndex'
 import Press from '@/pages/Press'
 import Social from '@/pages/Social'
 import NotFound from '@/pages/NotFound'
-import { ROUTES } from '@/lib/config'
+import { ROUTES, FEATURES } from '@/lib/config'
 
 /**
  * Main App component with routing
@@ -37,7 +37,8 @@ function App() {
           <Route path={ROUTES.deleteAccount} element={<DeleteAccount />} />
           <Route path={ROUTES.addFacility} element={<AddFacility />} />
           <Route path={ROUTES.reportBug} element={<ReportBug />} />
-          <Route path={ROUTES.blog} element={<BlogIndex />} />
+          {/* Blog is feature-flagged: with the flag off, /blog falls through to NotFound */}
+          {FEATURES.blogEnabled && <Route path={ROUTES.blog} element={<BlogIndex />} />}
           <Route path={ROUTES.press} element={<Press />} />
           <Route path={ROUTES.social} element={<Social />} />
 

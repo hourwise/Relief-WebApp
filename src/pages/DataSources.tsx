@@ -57,14 +57,40 @@ const DataSources: React.FC = () => {
             <h2 className="text-2xl md:text-3xl font-bold text-text-primary mb-4">
               {t('data.sources_heading')}
             </h2>
-            <div className="card p-6">
-              <h3 className="font-semibold text-text-primary mb-2">Toilet Map UK</h3>
-              <p className="text-text-muted leading-relaxed">
-                {t('data.toilet_map_uk')}
-              </p>
+            <div className="space-y-4">
+              <div className="card p-6">
+                <h3 className="font-semibold text-text-primary mb-2">Toilet Map UK</h3>
+                <p className="text-text-muted leading-relaxed">
+                  {t('data.toilet_map_uk')}
+                </p>
+              </div>
+              <div className="card p-6">
+                <h3 className="font-semibold text-text-primary mb-2">Council open data</h3>
+                <p className="text-text-muted leading-relaxed">
+                  {t('data.council_sources')}
+                </p>
+                <p className="text-text-muted leading-relaxed mt-4">
+                  {t('data.council_credit')}
+                </p>
+                <p className="text-text-muted leading-relaxed mt-2">
+                  {t('data.council_licence_note')}
+                </p>
+              </div>
+              <div className="card p-6">
+                <h3 className="font-semibold text-text-primary mb-2">Transport for London</h3>
+                <p className="text-text-muted leading-relaxed">
+                  {t('data.tfl')}
+                </p>
+              </div>
+              <div className="card p-6">
+                <h3 className="font-semibold text-text-primary mb-2">NaPTAN</h3>
+                <p className="text-text-muted leading-relaxed">
+                  {t('data.naptan')}
+                </p>
+              </div>
             </div>
             <p className="text-text-muted mt-6 leading-relaxed">
-              {t('data.future_sources')}
+              {t('data.facilities_total')}
             </p>
           </section>
 

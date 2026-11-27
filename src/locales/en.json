@@ -49,8 +49,9 @@
     "blog_coming_soon_desc": "We'll share why Relief is being built, how we handle facility data, and progress updates here as the project develops.",
     "cta_section": "Relief is on its way",
     "cta_description": "Relief is being built and tested now. An Android preview build is in preparation, and an iOS version is planned to follow. We'll announce release details here and on the blog.",
-    "android_coming_soon": "Android Preview — Coming Soon",
-    "ios_coming_later": "iOS — Coming Later"
+    "google_play": "Get it on Google Play",
+    "android_coming_soon": "Android app coming soon",
+    "ios_coming_later": "iOS later"
   },
   "about": {
     "page_title": "About Relief",
@@ -135,8 +136,13 @@
     "how_authoritative": "When enriching records, Relief aims to prefer authoritative and current evidence over older or unverified information.",
     "how_reconcile": "When the same facility appears in multiple sources, we reconcile the records into one entry rather than showing duplicates.",
     "sources_heading": "Current data sources",
-    "toilet_map_uk": "The current Relief database uses the Toilet Map UK dataset as its baseline source of facility information.",
-    "future_sources": "We are researching additional authoritative sources, including transport operators, councils, and specialist accessibility organisations. These are not yet part of Relief's live dataset and are described as future enrichment work.",
+    "toilet_map_uk": "Toilet Map UK, the Great British Public Toilet Map (toiletmap.org.uk), is the original base of the Relief database, contributing about 15,600 facilities. It is used under the Creative Commons Attribution 4.0 (CC BY 4.0) licence.",
+    "council_sources": "Council open data added in September 2026 under the Open Government Licence v3.0: Perth & Kinross (41 facilities), Worthing (24), Mid Ulster (17), Adur (15), Dover (6), Causeway Coast and Glens (5), and York (4).",
+    "council_credit": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "council_licence_note": "The Perth & Kinross source also carries content licensed under CC BY-SA 4.0.",
+    "tfl": "Station data from Transport for London (\"Powered by TfL Open Data\") is used only to add details to existing London facilities. It does not add new map points.",
+    "naptan": "NaPTAN data from the Department for Transport (Open Government Licence v3) is used only as background information about stations and stops. It is not shown as toilets.",
+    "facilities_total": "In total, Relief lists over 15,700 facilities across the UK.",
     "contributions_heading": "Community contributions",
     "contributions_text": "On this public website, facility contributions and corrections from the community are not currently enabled. The Relief mobile app has an authenticated facility-submission flow, and its facility reports and correction requests are stored against the submitting user ID. The mobile audit does not establish the moderation or publication process for those submissions.",
     "report_corrections": "For this website, if you spot incorrect information, email data@findrelief.co.uk. The website does not currently accept submissions through a form; mobile-app reports and correction requests are a separate authenticated flow.",

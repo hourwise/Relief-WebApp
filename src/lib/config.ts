@@ -38,7 +38,7 @@ export const COLORS = {
 export const FEATURES = {
   supabaseEnabled: Boolean(import.meta.env.VITE_SUPABASE_URL),
   analyticsEnabled: Boolean(import.meta.env.VITE_ANALYTICS_ID),
-  blogEnabled: true,
+  blogEnabled: false,
   // Forms stay disabled until server-side submission, validation and
   // moderation exist. There is intentionally NO frontend email/resend flag:
   // private credentials must never exist in browser code (anything VITE_ is

@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { ROUTES, BRAND } from '@/lib/config'
+import { ROUTES, BRAND, FEATURES } from '@/lib/config'
 import { Heart } from 'lucide-react'
 
 /**
@@ -14,7 +14,8 @@ const Footer: React.FC = () => {
       title: 'Company',
       links: [
         { label: 'About Us', path: ROUTES.about },
-        { label: 'Blog', path: ROUTES.blog },
+        // Blog link only exists while the blog feature flag is on.
+        ...(FEATURES.blogEnabled ? [{ label: 'Blog', path: ROUTES.blog }] : []),
         { label: 'Data & Sources', path: ROUTES.data },
         { label: 'Press Kit', path: ROUTES.press },
         { label: 'Contact', path: ROUTES.contact },
@@ -51,11 +52,8 @@ const Footer: React.FC = () => {
                 <img src="/media/relief-logo.jpeg" alt={BRAND.name} className="relative w-32 h-auto rounded-xl shadow-sm group-hover:shadow-glow transition-all border border-white/30" />
               </div>
             </Link>
-            <p className="text-text-muted text-lg leading-relaxed max-w-sm mb-8">
+            <p className="text-text-muted text-lg leading-relaxed max-w-sm">
               Finding comfort, feeling relief — a kind, accessible companion for finding essential facilities.
-            </p>
-            <p className="text-sm text-text-muted">
-              Social accounts are coming soon. We'll share links here once they're live.
             </p>
           </div>
 

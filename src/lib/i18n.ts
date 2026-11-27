@@ -12,7 +12,8 @@ i18n
     },
     lng: 'en',
     fallbackLng: 'en',
-    debug: true, // enable debug logging in dev to surface missing keys
+    // Debug logging surfaces missing keys in dev only; production stays quiet.
+    debug: import.meta.env.DEV,
     interpolation: {
       escapeValue: false,
     },

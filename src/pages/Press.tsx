@@ -2,7 +2,6 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import Hero from '@/components/Hero'
 import { BRAND } from '@/lib/config'
-import { Download } from 'lucide-react'
 
 /**
  * Press/Media Kit page
@@ -45,7 +44,6 @@ const Press: React.FC = () => {
               </h3>
               <p className="text-text-muted text-sm">
                 Relief was inspired by lived experience and a personal journey with accessibility challenges.
-                Full founder details will be published in due course.
               </p>
             </div>
             <div className="card p-6">
@@ -57,54 +55,6 @@ const Press: React.FC = () => {
               </p>
             </div>
           </div>
-
-          {/* Brand Assets */}
-          <section className="mb-16">
-            <h2 className="text-2xl font-bold text-text-primary mb-6">
-              Brand Assets
-            </h2>
-            <div className="space-y-4">
-              <div className="card p-6 flex items-center justify-between hover:shadow-md transition">
-                <div>
-                  <h3 className="font-semibold text-text-primary">Logo Files</h3>
-                  <p className="text-sm text-text-muted">PNG, SVG formats — coming soon</p>
-                </div>
-                <span
-                  className="flex items-center gap-2 text-primary-dark/60 cursor-default"
-                  aria-disabled="true"
-                >
-                  <Download className="w-5 h-5" />
-                  <span>Coming Soon</span>
-                </span>
-              </div>
-              <div className="card p-6 flex items-center justify-between hover:shadow-md transition">
-                <div>
-                  <h3 className="font-semibold text-text-primary">App Screenshots</h3>
-                  <p className="text-sm text-text-muted">Official screenshots — coming soon</p>
-                </div>
-                <span
-                  className="flex items-center gap-2 text-primary-dark/60 cursor-default"
-                  aria-disabled="true"
-                >
-                  <Download className="w-5 h-5" />
-                  <span>Coming Soon</span>
-                </span>
-              </div>
-              <div className="card p-6 flex items-center justify-between hover:shadow-md transition">
-                <div>
-                  <h3 className="font-semibold text-text-primary">Brand Guidelines</h3>
-                  <p className="text-sm text-text-muted">Colour palette, typography, usage rules — coming soon</p>
-                </div>
-                <span
-                  className="flex items-center gap-2 text-primary-dark/60 cursor-default"
-                  aria-disabled="true"
-                >
-                  <Download className="w-5 h-5" />
-                  <span>Coming Soon</span>
-                </span>
-              </div>
-            </div>
-          </section>
 
           {/* Brand Colours */}
           <section className="mb-16">

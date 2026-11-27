@@ -26,7 +26,7 @@ const Contact: React.FC = () => {
         <div className="section-container max-w-4xl">
           <div className="mb-10">
             <h2 className="text-2xl md:text-3xl font-bold text-text-primary mb-3">Choose the right contact route</h2>
-            <p className="text-text-muted">Email is currently the working way to contact Relief. The current public business address is shown when supplied through production configuration.</p>
+            <p className="text-text-muted">Email is currently the working way to contact Relief.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -40,14 +40,13 @@ const Contact: React.FC = () => {
             ))}
           </div>
 
-          <div className="mt-8 rounded-card border border-primary/10 p-6">
-            <h2 className="text-lg font-semibold text-text-primary mb-2">Business address</h2>
-            {BUSINESS_ADDRESS ? (
+          {/* Business address only renders when a real address is configured. */}
+          {BUSINESS_ADDRESS && (
+            <div className="mt-8 rounded-card border border-primary/10 p-6">
+              <h2 className="text-lg font-semibold text-text-primary mb-2">Business address</h2>
               <address className="text-text-muted not-italic whitespace-pre-line">{BUSINESS_ADDRESS}</address>
-            ) : (
-              <p className="text-text-muted">Public business address configured at deployment.</p>
-            )}
-          </div>
+            </div>
+          )}
 
           <div className="mt-10 rounded-card bg-primary-dark/5 p-6 md:p-8">
             <h2 className="text-2xl font-bold text-text-primary mb-3">Website contact form</h2>
