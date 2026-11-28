@@ -183,6 +183,7 @@
     "no_attachments": "Screenshot uploads are not available on the website — describe what you saw instead.",
     "spam_required": "Please complete the spam check before sending.",
     "spam_loading": "Loading the spam check…",
+    "spam_waiting": "Tick the box above to confirm you're human, then send.",
     "spam_unconfigured": "The spam check is not configured on this site, so sending is unavailable. Please use the email addresses above.",
     "spam_error": "The spam check failed to load. Please reload the page, or use the email addresses above."
   },

@@ -65,7 +65,9 @@ export const sendGDPRRequest = (
 // website: facility submissions belong to the authenticated mobile-app flow,
 // and newsletter consent/moderation decisions have not been approved.
 
-export type TurnstileStatus = 'loading' | 'ready' | 'unconfigured' | 'error'
+// 'waiting': the widget is on screen but the visitor hasn't passed it yet
+// (or the token expired). 'ready': a token is held.
+export type TurnstileStatus = 'loading' | 'waiting' | 'ready' | 'unconfigured' | 'error'
 
 interface TurnstileApi {
   render: (
@@ -119,12 +121,18 @@ export function useTurnstile(): {
           setToken(nextToken)
           setStatus('ready')
         },
-        'expired-callback': () => setToken(''),
+        'expired-callback': () => {
+          setToken('')
+          setStatus('waiting')
+        },
         'error-callback': () => {
           setToken('')
           setStatus('error')
         },
       })
+      // The callback can fire before render() returns (an instant pass), so
+      // only move on from 'loading'; never undo 'ready' or 'error'.
+      setStatus((current) => (current === 'loading' ? 'waiting' : current))
     }
 
     if (window.turnstile) {
@@ -153,7 +161,10 @@ export function useTurnstile(): {
   // reset so the visitor can send again without reloading the page.
   const reset = React.useCallback(() => {
     setToken('')
-    if (widgetRef.current && window.turnstile?.reset) window.turnstile.reset(widgetRef.current)
+    if (widgetRef.current && window.turnstile?.reset) {
+      window.turnstile.reset(widgetRef.current)
+      setStatus('waiting')
+    }
   }, [])
 
   return { containerRef, token, status, reset }

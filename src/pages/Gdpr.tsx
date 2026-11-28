@@ -112,6 +112,7 @@ const GdprRequestForm: React.FC = () => {
           <div ref={containerRef} />
           {turnstileStatus === 'unconfigured' && <p className="text-sm text-text-muted">{t('forms.spam_unconfigured')}</p>}
           {turnstileStatus === 'loading' && <p className="text-sm text-text-muted">{t('forms.spam_loading')}</p>}
+          {turnstileStatus === 'waiting' && <p className="text-sm text-text-muted">{t('forms.spam_waiting')}</p>}
           {turnstileStatus === 'error' && <p className="text-sm text-error">{t('forms.spam_error')}</p>}
         </div>
 
