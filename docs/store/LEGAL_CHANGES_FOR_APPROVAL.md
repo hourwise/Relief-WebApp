@@ -214,3 +214,12 @@ Grep for `RETENTION PERIOD` to find them all.
 3. In `src/lib/config.ts`, change `legalReviewPending: true` to `legalReviewPending: false` — that
    single line removes every banner from all three pages.
 4. Only then merge/deploy.
+
+## Approval (2026-11-28)
+The owner approved F1–F12 on 2026-11-28. Placeholders were set as follows:
+- Supabase request logs: up to 7 days. That's the Pro plan figure; Free keeps 1 day.
+- Backups: up to 7 days. Pro keeps 7 days of daily backups; Free has none.
+- Correspondence: deleted 12 months after the enquiry closes, unless a legal obligation or claim needs it kept longer.
+
+Relief is on Supabase Free today and moves to Pro before launch. The "up to" wording is true on both plans.
+`legalReviewPending` is now `false`. The Privacy policy's "Last updated" date is 28 November 2026.

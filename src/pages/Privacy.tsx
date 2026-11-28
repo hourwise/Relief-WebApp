@@ -26,7 +26,7 @@ const Privacy: React.FC = () => {
             </div>
           )}
 
-          <p className="text-sm text-text-muted mb-8">Last updated: 27 November 2026</p>
+          <p className="text-sm text-text-muted mb-8">Last updated: 28 November 2026</p>
 
           <div className="space-y-12">
             <section>
@@ -92,13 +92,13 @@ const Privacy: React.FC = () => {
             <section>
               <h2 className="text-2xl font-bold text-text-primary mb-4">How long app data is kept</h2>
               <p className="text-text-muted mb-4">Account-linked records (favourites, submissions, corrections, reports) are kept until you delete your account. Temporary reports stop being shown after their expiry period (one to twenty-four hours depending on type) but are retained, marked expired, until account deletion.</p>
-              <p className="text-text-muted">Supabase request-log retention: <strong>[RETENTION PERIOD — OWNER TO SET]</strong>. Supabase backup retention: <strong>[RETENTION PERIOD — OWNER TO SET]</strong>.</p>
+              <p className="text-text-muted">Supabase request logs are kept for up to 7 days and then deleted automatically. Database backups made by our hosting provider are kept for up to 7 days, so information you delete from the app can remain in a backup for up to 7 days before it is overwritten. Backups are used only to restore the service after a fault.</p>
             </section>
 
             <section>
               <h2 className="text-2xl font-bold text-text-primary mb-4">Email correspondence and retention</h2>
               <p className="text-text-muted mb-4">If you email hello@findrelief.co.uk, support@findrelief.co.uk, privacy@findrelief.co.uk, or data@findrelief.co.uk, Relief may process the sender name, sender email address, message contents, attachments, and other information you choose to provide. This may be used to respond to support, privacy, deletion, facility, or data-source enquiries.</p>
-              <p className="text-text-muted">Direct email may be handled through Cloudflare Email Routing and destination mailboxes used to receive correspondence. We keep correspondence only for as long as reasonably needed for the enquiry, support issue, legal obligation, dispute, or appropriate business record. Correspondence retention period: <strong>[RETENTION PERIOD — OWNER TO SET]</strong>.</p>
+              <p className="text-text-muted">Direct email may be handled through Cloudflare Email Routing and destination mailboxes used to receive correspondence. We keep correspondence only for as long as reasonably needed for the enquiry, support issue, legal obligation, dispute, or appropriate business record. We delete correspondence 12 months after the enquiry is closed, unless we need to keep it longer to meet a legal obligation or to deal with a dispute or legal claim.</p>
             </section>
 
             <section>

@@ -58,7 +58,7 @@ export const FEATURES = {
   // Once the owner approves the legal wording (see
   // docs/store/LEGAL_CHANGES_FOR_APPROVAL.md), change this one line to false
   // and the banners disappear from all three pages.
-  legalReviewPending: true,
+  legalReviewPending: false,
   bugReportEnabled: import.meta.env.VITE_FORMS_ENABLED === 'true',
   gdprRequestEnabled: import.meta.env.VITE_FORMS_ENABLED === 'true',
 } as const
